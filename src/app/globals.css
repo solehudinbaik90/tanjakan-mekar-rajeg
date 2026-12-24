@@ -1,0 +1,7 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+:root { --brand: #0b6e8a; --bg: #f7fafb; --fg: #132226; }
+:root[data-theme="classic"] { --brand: #8a3b12; }
+:root[data-theme="gogreen"] { --brand: #1d7a46; }
+:root.dark { --bg: #0f1a1d; --fg: #e6f0f2; }
+body { background: var(--bg); color: var(--fg); }
