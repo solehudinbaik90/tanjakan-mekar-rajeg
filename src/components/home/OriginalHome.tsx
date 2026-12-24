@@ -8,6 +8,17 @@ export default function OriginalHome() {
   useEffect(() => {
     const root = ref.current!;
     const click = (e: Event) => {
+      const toggle = (e.target as HTMLElement).closest<HTMLElement>('[aria-controls="jadwalshalat"]');
+      if (toggle) {
+        e.preventDefault();
+        const panel = root.querySelector<HTMLElement>("#jadwalshalat");
+        if (!panel) return;
+        const show = panel.style.display === "none";
+        panel.style.display = show ? "" : "none";
+        toggle.setAttribute("aria-expanded", String(show));
+        toggle.style.transform = show ? "" : "rotate(-90deg)";
+        return;
+      }
       const tab = (e.target as HTMLElement).closest<HTMLElement>("[data-insight-tab]");
       if (!tab) return;
       e.preventDefault();
