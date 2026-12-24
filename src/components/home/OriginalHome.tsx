@@ -8,15 +8,21 @@ export default function OriginalHome() {
   useEffect(() => {
     const root = ref.current!;
     const click = (e: Event) => {
-      const toggle = (e.target as HTMLElement).closest<HTMLElement>('[aria-controls="jadwalshalat"]');
-      if (toggle) {
+      const target = e.target as HTMLElement;
+      const shalat = target.closest<HTMLElement>('[aria-controls="jadwalshalat"]');
+      if (shalat) {
         e.preventDefault();
-        const panel = root.querySelector<HTMLElement>("#jadwalshalat");
-        if (!panel) return;
-        const show = panel.style.display === "none";
-        panel.style.display = show ? "" : "none";
-        toggle.setAttribute("aria-expanded", String(show));
-        toggle.style.transform = show ? "" : "rotate(-90deg)";
+        const open = shalat.closest(".denava-shalat-modern")?.classList.toggle("is-open") ?? false;
+        shalat.classList.toggle("is-open", open);
+        shalat.setAttribute("aria-expanded", String(open));
+        return;
+      }
+      const quick = target.closest<HTMLElement>(".denava-quick-toggle");
+      if (quick) {
+        e.preventDefault();
+        const open = quick.classList.toggle("is-open");
+        quick.setAttribute("aria-expanded", String(open));
+        root.querySelector("#denava-quick-services")?.classList.toggle("is-open", open);
         return;
       }
       const tab = (e.target as HTMLElement).closest<HTMLElement>("[data-insight-tab]");
@@ -30,6 +36,12 @@ export default function OriginalHome() {
       });
     };
     root.addEventListener("click", click);
+    // aktifkan gaya buka/tutup bawaan tema; jadwal shalat awalnya terbuka
+    root.querySelector(".denava-adaptive-home")?.classList.add("dnv-quick-ready");
+    root.querySelector(".denava-shalat-modern")?.classList.add("dnv-shalat-toggle-ready", "is-open");
+    const sb = root.querySelector('[aria-controls="jadwalshalat"]');
+    sb?.classList.add("is-open");
+    sb?.setAttribute("aria-expanded", "true");
     const slider = root.querySelector<HTMLElement>(".sliderstyle .js-flickity");
     const timer = setInterval(() => {
       if (!slider) return;
