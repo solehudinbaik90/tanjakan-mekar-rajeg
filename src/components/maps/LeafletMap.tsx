@@ -15,5 +15,5 @@ export default function LeafletMap({ territory = false }: { territory?: boolean 
     else L.circleMarker(center, { radius: 9 }).addTo(map);
     return () => { map.remove(); };
   }, [territory]);
-  return <div ref={ref} className="isolate h-64 rounded" aria-label={territory ? "Peta wilayah desa" : "Peta kantor desa"} />;
+  return <div ref={ref} className="isolate rounded" style={{ height: 240, width: "100%" }} aria-label={territory ? "Peta wilayah desa" : "Peta kantor desa"} />;
 }
