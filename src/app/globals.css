@@ -5,3 +5,8 @@
 :root[data-theme="gogreen"] { --brand: #1d7a46; }
 :root.dark { --bg: #0f1a1d; --fg: #e6f0f2; }
 body { background: var(--bg); color: var(--fg); }
+
+/* pengganti Flickity: geser horizontal dengan snap */
+.js-flickity { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.js-flickity > * { flex-shrink: 0; scroll-snap-align: start; }
+.sliderstyle .js-flickity > * { width: 100%; }
