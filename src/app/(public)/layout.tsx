@@ -8,7 +8,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
     <link rel="stylesheet" href="/theme/denava.css" precedence="default" />
     <div className="homestyle"><Navbar /><div className="body-absolute">
       <Header /><RunningTicker />
-      <main id="denava-main-content" className="mx-auto max-w-6xl space-y-10 p-4">{children}</main>
+      <main id="denava-main-content" className="denava-page-render">{children}</main>
       <Footer />
     </div></div>
     <FloatingTools />
