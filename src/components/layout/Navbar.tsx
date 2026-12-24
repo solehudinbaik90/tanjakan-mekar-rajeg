@@ -10,6 +10,7 @@ export default function Navbar() {
     };
     const click = (e: Event) => {
       const t = e.target as HTMLElement;
+      if (t.closest("[data-denava-action]")) e.preventDefault();
       if (t.closest('[data-denava-action="openmenu"]')) set(true);
       else if (t.closest('[data-denava-action="closemenu"], #openmenu .close-button, #openmenu .close-area, #openmenu a[href]:not([href^="#"])')) set(false);
     };
