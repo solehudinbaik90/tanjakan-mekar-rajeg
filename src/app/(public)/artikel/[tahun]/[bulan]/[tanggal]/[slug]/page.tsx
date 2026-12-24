@@ -6,7 +6,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const { slug } = await params;
   const a = (await getArticles()).find((x) => x.slug === slug);
   if (!a) notFound();
-  return <article className="mx-auto max-w-2xl space-y-4"><h1 className="text-3xl font-bold">{a.judul}</h1>
+  return <article className="mx-auto max-w-2xl space-y-4 px-5 py-4"><h1 className="text-3xl font-bold">{a.judul}</h1>
     {a.gambar && <Image src={a.gambar} alt="" width={800} height={520} className="h-auto w-full rounded" />}
     {a.isi.map((p, i) => <p key={i} className="leading-relaxed">{p}</p>)}</article>;
 }
