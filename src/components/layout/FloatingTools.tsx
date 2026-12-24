@@ -1,9 +1,11 @@
 "use client";
+import { useEffect } from "react";
 import { ArrowUp, Moon, Palette, Type } from "lucide-react";
 export default function FloatingTools() {
+  useEffect(() => { try { if (localStorage.getItem("darkmode")) document.body.classList.add("darkmode"); } catch {} }, []);
   const root = () => document.documentElement;
   const tools = [
-    ["Mode gelap", Moon, () => root().classList.toggle("dark")],
+    ["Mode gelap", Moon, () => { const on = document.body.classList.toggle("darkmode"); try { localStorage.setItem("darkmode", on ? "1" : ""); } catch {} }],
     ["Ganti warna tema", Palette, () => { const t = ["tourism", "classic", "gogreen"]; root().dataset.denavaColor = t[(t.indexOf(root().dataset.denavaColor ?? "tourism") + 1) % 3]; }],
     ["Perbesar teks", Type, () => { root().style.fontSize = root().style.fontSize ? "" : "118%"; }],
     ["Ke atas", ArrowUp, () => scrollTo({ top: 0, behavior: "smooth" })],
