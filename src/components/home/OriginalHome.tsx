@@ -36,18 +36,33 @@ export default function OriginalHome() {
       });
     };
     root.addEventListener("click", click);
-    // aktifkan gaya buka/tutup bawaan tema; jadwal shalat awalnya terbuka
+    // aktifkan gaya buka/tutup bawaan tema; keduanya awalnya tertutup
     root.querySelector(".denava-adaptive-home")?.classList.add("dnv-quick-ready");
-    root.querySelector(".denava-shalat-modern")?.classList.add("dnv-shalat-toggle-ready", "is-open");
-    const sb = root.querySelector('[aria-controls="jadwalshalat"]');
-    sb?.classList.add("is-open");
-    sb?.setAttribute("aria-expanded", "true");
-    const slider = root.querySelector<HTMLElement>(".sliderstyle .js-flickity");
-    const timer = setInterval(() => {
-      if (!slider) return;
-      const end = slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 5;
-      slider.scrollTo({ left: end ? 0 : slider.scrollLeft + slider.clientWidth, behavior: "smooth" });
-    }, 5000);
+    root.querySelector(".denava-shalat-modern")?.classList.add("dnv-shalat-toggle-ready");
+    // slider utama: panah + putar otomatis tiap 5 detik
+    const slides = Array.from(root.querySelectorAll<HTMLElement>("section.slideshow .slide"));
+    let index = 0;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const show = (next: number) => {
+      if (!slides.length) return;
+      index = (next + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("is-active", i === index));
+      slides[index].classList.add("is-loaded");
+      slides[index].querySelectorAll("img").forEach((img) => {
+        const lazy = Array.from(img.attributes).find((at) => /^data-(?!.*fallback).*src$/.test(at.name));
+        if (lazy && img.getAttribute("src") !== lazy.value) img.src = lazy.value;
+      });
+    };
+    const play = () => { clearInterval(timer); timer = setInterval(() => show(index + 1), 5000); };
+    const arrows = (e: Event) => {
+      const arrow = (e.target as HTMLElement).closest("section.slideshow .arrow");
+      if (!arrow) return;
+      e.preventDefault();
+      show(index + (arrow.classList.contains("prev") ? -1 : 1));
+      play();
+    };
+    root.addEventListener("click", arrows);
+    play();
     fetch("/api/shalat").then((r) => r.json()).then((t) => {
       if (t.error) return;
       for (const [name, key] of Object.entries(KEYS)) {
@@ -57,7 +72,7 @@ export default function OriginalHome() {
       const date = root.querySelector('[data-name="tanggal"]');
       if (date) date.textContent = new Intl.DateTimeFormat("id-ID", { dateStyle: "full", timeZone: "Asia/Pontianak" }).format(new Date());
     }).catch(() => {});
-    return () => { root.removeEventListener("click", click); clearInterval(timer); };
+    return () => { root.removeEventListener("click", click); clearInterval(timer); root.removeEventListener("click", arrows); };
   }, []);
   return <div ref={ref} dangerouslySetInnerHTML={markup} />;
 }
