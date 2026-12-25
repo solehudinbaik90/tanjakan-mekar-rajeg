@@ -15,3 +15,8 @@ body { background: var(--bg); color: var(--fg); }
 body.denava .denava-shalat-modern .denava-shalat-mobile-toggle span { width: 10px !important; height: 10px !important; border: 0 !important; border-right: 2px solid currentColor !important; border-bottom: 2px solid currentColor !important; transform: translateY(-2px) rotate(45deg) !important; }
 body.denava .denava-shalat-modern .denava-shalat-mobile-toggle span::before, body.denava .denava-shalat-modern .denava-shalat-mobile-toggle span::after { content: none !important; }
 body.denava .denava-shalat-modern .denava-shalat-mobile-toggle.is-open span { transform: translateY(2px) rotate(225deg) !important; }
+
+/* sinergi program berjalan */
+.partner-track { animation: partner-run 20s linear infinite; }
+.partner-window:hover .partner-track { animation-play-state: paused; }
+@keyframes partner-run { to { transform: translateX(-50%); } }
