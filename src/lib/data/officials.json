@@ -1,0 +1,107 @@
+[
+ {
+  "judul": "Pemerintah Desa Kadipi Atas",
+  "anggota": [
+   {
+    "nama": "SUDIONO",
+    "jabatan": "Kepala Desa",
+    "foto": "/images/aparatur/1.jpg",
+    "status": "Tidak Ada di Kantor"
+   },
+   {
+    "nama": "AHMAD SANTOSO",
+    "jabatan": "Sekretaris Desa",
+    "foto": "/images/aparatur/2.jpg",
+    "status": "Tidak Ada di Kantor"
+   },
+   {
+    "nama": "RUDI HARTONO",
+    "jabatan": "KASI PEMERINTAHAN",
+    "foto": "/images/aparatur/3.jpg",
+    "status": "Tidak Ada di Kantor"
+   },
+   {
+    "nama": "PUJIARTO",
+    "jabatan": "KASI KESRA",
+    "foto": "/images/aparatur/4.jpg",
+    "status": "Tidak Ada di Kantor"
+   },
+   {
+    "nama": "ROIKHATUL ISFIHANI",
+    "jabatan": "KAUR UMUM",
+    "foto": "/images/aparatur/5.jpeg",
+    "status": "Tidak Ada di Kantor"
+   },
+   {
+    "nama": "IRA PURNAMA SARI",
+    "jabatan": "KAUR KEUANGAN",
+    "foto": "/images/aparatur/6.jpg",
+    "status": "Tidak Ada di Kantor"
+   }
+  ]
+ },
+ {
+  "judul": "Staf Administrasi Desa",
+  "anggota": [
+   {
+    "nama": "APRIANI BR PURBA",
+    "jabatan": "STAF PEMERINTAHAN",
+    "foto": "/images/aparatur/7.jpg",
+    "status": null
+   },
+   {
+    "nama": "AHMAD FATKHUR ROZI",
+    "jabatan": "STAF KESRA",
+    "foto": "/images/aparatur/8.jpg",
+    "status": null
+   },
+   {
+    "nama": "TSUWAIBATUL ASLAMIYAH",
+    "jabatan": "STAF UMUM",
+    "foto": "/images/aparatur/9.jpg",
+    "status": null
+   },
+   {
+    "nama": "MIYARTI",
+    "jabatan": "STAF KEUANGAN",
+    "foto": "/images/aparatur/10.jpg",
+    "status": null
+   }
+  ]
+ },
+ {
+  "judul": "Badan Permusyawaratan Desa (BPD) Kadipi Atas",
+  "anggota": [
+   {
+    "nama": "WIDODO",
+    "jabatan": "Ketua BPD",
+    "foto": "/theme/assets/images/pengguna/kuser.png",
+    "status": null
+   },
+   {
+    "nama": "YULITA SARWOSRI HANDAYANI",
+    "jabatan": "Wakil Ketua BPD",
+    "foto": "/theme/assets/images/pengguna/wuser.png",
+    "status": null
+   },
+   {
+    "nama": "WINARTI",
+    "jabatan": "Sekretaris BPD",
+    "foto": "/theme/assets/images/pengguna/wuser.png",
+    "status": null
+   },
+   {
+    "nama": "SHALAFUDIN",
+    "jabatan": "Anggota BPD",
+    "foto": "/theme/assets/images/pengguna/kuser.png",
+    "status": null
+   },
+   {
+    "nama": "SUPARMIN",
+    "jabatan": "Anggota BPD",
+    "foto": "/theme/assets/images/pengguna/kuser.png",
+    "status": null
+   }
+  ]
+ }
+]
