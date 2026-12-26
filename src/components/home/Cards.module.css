@@ -1,0 +1,22 @@
+.box { --bg:#fff; --card:#fff; --line:#e2e8f0; --text:#1e293b; --muted:#64748b; --price:#4a1030; --soft:#f8fafc;
+  max-width:1200px; margin:12px auto; padding:12px; border-radius:16px; background:var(--bg); border:1px solid var(--line); }
+:global(body.darkmode) .box { --bg:#152131; --card:#1e252e; --line:#334155; --text:#f8fafc; --muted:#cbd5e1; --price:#fbcfe8; --soft:#252e39; }
+.head { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.icon { padding:10px; border-radius:12px; background:var(--soft); color:#c5306f; }
+.head div { flex:1; }
+.box .title { margin:0; font-size:17px; font-weight:700; color:var(--text); }
+.box .sub { margin:0; font-size:12px; color:var(--muted); }
+.box .more { padding:10px 14px; border-radius:10px; background:linear-gradient(90deg,#c5306f,#004080); color:#fff; font-size:12px; white-space:nowrap; }
+.grid { display:grid; gap:10px; grid-template-columns:repeat(2,minmax(0,1fr)); justify-content:center; }
+@media (min-width:768px) { .grid { grid-template-columns:repeat(4,minmax(0,1fr)); } .pair { grid-template-columns:repeat(2,minmax(0,280px)); } }
+.card { display:flex; flex-direction:column; overflow:hidden; border-radius:12px; border:1px solid var(--line); background:var(--card); }
+.photo { display:flex; align-items:center; justify-content:center; width:100%; aspect-ratio:4/3; object-fit:cover; background:var(--soft); color:var(--muted); font-size:13px; }
+.body { flex:1; padding:10px; }
+.box .name { display:block; min-height:2.6em; font-size:14px; color:var(--text); }
+.box .price { display:block; font-weight:700; color:var(--price); }
+.actions { display:flex; gap:5px; padding:0 8px 8px; }
+.box .btn { flex:1; padding:10px 2px; border-radius:10px; border:1px solid var(--line); background:var(--soft); color:var(--text); font-size:12px; font-weight:600; text-align:center; }
+.box .chat { background:#c5306f; color:#fff; }
+.box .off { opacity:.45; }
+.detail { position:fixed; inset:0; z-index:2000; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(0,0,0,.75); }
+.detail > div { width:min(100%,420px); max-height:85vh; overflow-y:auto; padding:16px; border-radius:12px; background:var(--card); color:var(--text); }
