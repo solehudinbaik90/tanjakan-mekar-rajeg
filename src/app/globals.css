@@ -48,3 +48,13 @@ section[aria-label="Sinergi program"] { display: flex !important; flex-direction
   section[aria-label="Sinergi program"] > .partner-window { flex: 1 1 0 !important; min-width: 0 !important; }
 }
 
+/* Teks mode gelap. Harus di dalam @layer theme agar menang atas utility Tailwind yang !important */
+@layer theme {
+  body.darkmode section:has(> h2 + div.grid) button :is(strong, span) { color: #fff !important; }
+  body.darkmode section:has(> h2 + div.grid) button > span:first-child { color: #f472b6 !important; }
+  body.darkmode section[aria-label="Rekap data"] .overflow-y-auto,
+  body.darkmode section[aria-label="Rekap data"] .overflow-y-auto * { color: #fff !important; }
+  body.darkmode .partner-track > * { background: #fff !important; }
+  body.darkmode .partner-track > * span { color: #1e293b !important; }
+}
+
