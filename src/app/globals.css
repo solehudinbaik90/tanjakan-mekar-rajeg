@@ -21,25 +21,6 @@ body.denava .denava-shalat-modern .denava-shalat-mobile-toggle.is-open span { tr
 .partner-window:hover .partner-track { animation-play-state: paused; }
 @keyframes partner-run { to { transform: translateX(-50%); } }
 
-
-/* === Mode gelap: Desa Sehat === */
-body.denava.darkmode section:has(> h2 + div.grid) button,
-body.denava.darkmode section:has(> h2 + div.grid) [role="region"] { background: #16202c !important; border-color: #334155 !important; }
-body.denava.darkmode section:has(> h2 + div.grid) button :is(strong, span),
-body.denava.darkmode section:has(> h2 + div.grid) [role="region"] :is(strong, p, label, button) { color: #fff !important; }
-body.denava.darkmode section:has(> h2 + div.grid) button > span:first-child { background: #243447 !important; color: #f472b6 !important; }
-
-/* === Mode gelap: Rekap data === */
-body.denava.darkmode section[aria-label="Rekap data"] .overflow-y-auto { background: #16202c !important; }
-body.denava.darkmode section[aria-label="Rekap data"] .overflow-y-auto,
-body.denava.darkmode section[aria-label="Rekap data"] .overflow-y-auto *,
-body.denava.darkmode section[aria-label="Rekap data"] button[aria-label] { color: #fff !important; }
-body.denava.darkmode section[aria-label="Rekap data"] button[aria-label] { background: #16202c !important; }
-
-/* === Mode gelap: kotak logo Sinergi Program tetap putih === */
-body.denava.darkmode .partner-track > * { background: #fff !important; }
-body.denava.darkmode .partner-track > * span { color: #1e293b !important; }
-
 /* === Sinergi Program: HP bertumpuk, desktop sejajar === */
 section[aria-label="Sinergi program"] { display: flex !important; flex-direction: column !important; }
 @media (min-width: 768px) {
