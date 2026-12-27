@@ -75,31 +75,31 @@
    {
     "nama": "WIDODO",
     "jabatan": "Ketua BPD",
-    "foto": "/theme/assets/images/pengguna/kuser.png",
+    "foto": "/images/aparatur/kuser.png",
     "status": null
    },
    {
     "nama": "YULITA SARWOSRI HANDAYANI",
     "jabatan": "Wakil Ketua BPD",
-    "foto": "/theme/assets/images/pengguna/wuser.png",
+    "foto": "/images/aparatur/wuser.png",
     "status": null
    },
    {
     "nama": "WINARTI",
     "jabatan": "Sekretaris BPD",
-    "foto": "/theme/assets/images/pengguna/wuser.png",
+    "foto": "/images/aparatur/wuser.png",
     "status": null
    },
    {
     "nama": "SHALAFUDIN",
     "jabatan": "Anggota BPD",
-    "foto": "/theme/assets/images/pengguna/kuser.png",
+    "foto": "/images/aparatur/kuser.png",
     "status": null
    },
    {
     "nama": "SUPARMIN",
     "jabatan": "Anggota BPD",
-    "foto": "/theme/assets/images/pengguna/kuser.png",
+    "foto": "/images/aparatur/kuser.png",
     "status": null
    }
   ]
