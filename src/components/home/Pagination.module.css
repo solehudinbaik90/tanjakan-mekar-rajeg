@@ -1,0 +1,6 @@
+.nav { --bg:transparent; --line:#c4c7cc; --text:#4a1030; --title:#1e293b; padding:20px 8px; text-align:center; }
+:global(body.darkmode) .nav { --bg:#152131; --line:#334155; --text:#f8fafc; --title:#f8fafc; }
+.nav p { margin:0 0 10px; font-size:16px; color:var(--title); }
+.list { display:flex; flex-wrap:wrap; justify-content:center; gap:5px; }
+.nav .item { min-width:36px; padding:9px 8px; border-radius:6px; border:1px solid var(--line); background:var(--bg); color:var(--text); font-size:13px; }
+.nav .active { background:linear-gradient(90deg,#c5306f,#004080); border-color:#c5306f; color:#fff; }
