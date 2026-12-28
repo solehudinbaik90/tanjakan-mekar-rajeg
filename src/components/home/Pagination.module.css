@@ -4,3 +4,7 @@
 .list { display:flex; flex-wrap:wrap; justify-content:center; gap:5px; }
 .nav .item { min-width:36px; padding:9px 8px; border-radius:6px; border:1px solid var(--line); background:var(--bg); color:var(--text); font-size:13px; }
 .nav .active { background:linear-gradient(90deg,#c5306f,#004080); border-color:#c5306f; color:#fff; }
+/* di dalam kotak berita bergradasi: teks putih agar terbaca */
+:global(.articlehome-inner) .nav p { color:#fff; }
+:global(.articlehome-inner) .nav .item { color:#fff; border-color:rgba(255,255,255,.5); background:rgba(0,0,0,.15); }
+:global(.articlehome-inner) .nav .active { background:#fff; color:#c5306f; }
