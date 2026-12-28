@@ -7,9 +7,11 @@ import s from "./ArticleModal.module.css";
 type Data = { judul: string; waktu: string; dibaca: string; penulis: string; gambar: string; teks: string; url: string };
 const text = (el?: Element | null) => el?.textContent?.replace(/\s+/g, " ").trim() ?? "";
 
-// data diambil dari kartu berita, dilengkapi popup asli template bila tersedia (halaman 1)
+
 function read(trigger: HTMLElement): Data | null {
-  const card = trigger.closest(".latest-article")?.parentElement;
+
+  let card = trigger.parentElement;
+  while (card && !card.querySelector(".latest-article")) card = card.parentElement;
   if (!card) return null;
   const id = trigger.getAttribute("data-denava-article-modal");
   const source = id ? document.querySelector(`${id} .modal-article-content`) : null;
@@ -34,8 +36,10 @@ export default function ArticleModal() {
   useEffect(() => {
     const click = (e: MouseEvent) => {
       const trigger = (e.target as HTMLElement).closest<HTMLElement>(".denava-article-read");
-      const next = trigger && read(trigger);
-      if (next) { e.preventDefault(); setData(next); }
+      if (!trigger) return;
+      e.preventDefault();
+      const next = read(trigger);
+      if (next) setData(next);
     };
     document.addEventListener("click", click, true);
     return () => document.removeEventListener("click", click, true);
