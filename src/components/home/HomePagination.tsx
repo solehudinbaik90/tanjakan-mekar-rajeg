@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Pagination from "./Pagination";
 import ArticleModal from "./ArticleModal";
+import CategoryPopup from "./CategoryPopup";
 
 // mengganti pagination statis bawaan template (14 halaman) dengan versi 4 halaman
 export default function HomePagination({ current = 1 }: { current?: number }) {
@@ -16,5 +17,5 @@ export default function HomePagination({ current = 1 }: { current?: number }) {
     setHost(el);
     return () => { el.remove(); old.style.display = ""; };
   }, []);
-  return <><ArticleModal />{host && createPortal(<Pagination current={current} />, host)}</>;
+  return <><ArticleModal /><CategoryPopup />{host && createPortal(<Pagination current={current} />, host)}</>;
 }
