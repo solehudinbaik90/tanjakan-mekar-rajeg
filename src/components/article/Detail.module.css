@@ -1,0 +1,19 @@
+.wrap { --bg:#fff; --head:#f8fafc; --text:#1e293b; --muted:#475569; --line:#e2e8f0; --accent:#8a1c4a;
+  max-width:900px; margin:10px auto; padding:0 8px; color:var(--text); }
+:global(body.darkmode) .wrap { --bg:#152131; --head:#1d2733; --text:#f1f5f9; --muted:#cbd5e1; --line:#334155; --accent:#4ade80; }
+.bar { padding:10px 14px; border-radius:10px 10px 0 0; border:1px solid var(--line); background:var(--head); font-size:13px; font-weight:700; }
+.card { padding:12px; border:1px solid var(--line); border-top:0; background:var(--bg); }
+.wrap h1 { margin:6px 0 12px; font-size:19px; line-height:1.35; font-weight:700; color:var(--text); }
+.meta { padding:10px; border:1px solid var(--line); border-radius:10px; font-size:12px; color:var(--muted); }
+.meta p { display:flex; align-items:center; gap:6px; margin:6px 0 0; color:var(--muted); }
+.wrap .cat { font-weight:700; color:var(--accent); }
+.share { display:flex; justify-content:center; gap:2px; margin-top:8px; }
+.share :is(a,button) { display:flex; align-items:center; justify-content:center; width:26px; height:26px; color:#fff; font-weight:700; }
+.big { margin:14px 0; }
+.big :is(a,button) { flex:1; width:auto; height:32px; }
+.figure { position:relative; margin:12px 0; }
+.figure img { display:block; width:100%; }
+.figure a { position:absolute; left:0; bottom:0; padding:6px; background:rgba(150,50,160,.75); color:#fff; }
+.wrap .text p { margin:0 0 12px; font-size:14px; line-height:1.8; text-align:justify; color:var(--text); }
+.comments { margin-top:20px; }
+.comments h2 { margin:0 0 12px; padding:8px 0; border-bottom:1px solid var(--line); font-size:14px; font-weight:700; color:var(--text); }
