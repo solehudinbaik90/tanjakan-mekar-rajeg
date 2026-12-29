@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import pages from "@/lib/data/pages.json";
 import statistics from "@/lib/data/statistics.json";
 import { getArticles, href } from "@/lib/api/articles";
+import contoh from "@/lib/data/statistics-contoh.json";
 import officials from "@/lib/data/officials.json";
 import WaForm, { type Field } from "@/components/layanan/WaForm";
 import TerritoryView from "@/components/maps/TerritoryView";
