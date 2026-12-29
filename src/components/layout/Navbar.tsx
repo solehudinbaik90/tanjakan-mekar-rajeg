@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Shell from "./Shell";
+import { toLocal } from "@/lib/constants/localRoutes";
 export default function Navbar() {
   const router = useRouter();
   useEffect(() => {
@@ -24,9 +25,10 @@ export default function Navbar() {
       }
       // tautan internal dipindah lewat router, tanpa memuat ulang seluruh halaman
       const a = t.closest("a");
-      const href = a?.getAttribute("href");
+      const raw = a?.getAttribute("href");
+      const href = a && raw ? toLocal(raw, a.textContent ?? "") : null;
       const modified = (e as MouseEvent).ctrlKey || (e as MouseEvent).metaKey || (e as MouseEvent).shiftKey;
-      if (href?.startsWith("/") && !href.startsWith("//") && !a!.target && !modified && !e.defaultPrevented && !a!.closest("[data-denava-action]")) {
+      if (href && !a!.target && !modified && !e.defaultPrevented && !a!.closest("[data-denava-action]")) {
         e.preventDefault();
         set(false);
         router.push(href);
