@@ -1,7 +1,7 @@
 const RULES: [RegExp, string][] = [
   [/profil-wilayah/, "/profil-wilayah"], [/sejarah-terbentuknya/, "/sejarah"], [/data-statistik\/([a-z-]+)/, "/data-statistik/$1"],
   [/status-idm/, "/status-idm"], [/indeks-desa/, "/indeks-desa"], [/layanan-mandiri/, "/layanan-mandiri"], [/kehadiran/, "/kehadiran"],
-  ...["pemerintah", "data-wilayah", "data-perkembangan", "status-sdgs", "peta", "arsip", "galeri", "jdih-kalteng", "cari-penduduk", "data-kelompok-rentan", "data-laporan-bulanan", "infografis-apbdes", "pembangunan", "lapak"]
+  ...["pemerintah", "data-wilayah", "data-perkembangan", "status-sdgs", "peta", "arsip", "galeri", "jdih-banten", "cari-penduduk", "data-kelompok-rentan", "data-laporan-bulanan", "infografis-apbdes", "pembangunan", "lapak"]
     .map((p): [RegExp, string] => [new RegExp(`^/${p}(/|$)`), `/${p}`]),
 ];
 
