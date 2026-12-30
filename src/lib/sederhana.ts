@@ -30,7 +30,16 @@ function walk(node: Node): string {
 }
 
 export function sederhana(html: string) {
-  const out = parse(html).childNodes.map(walk).join("");
+  const doc = parse(parse(html).childNodes.map(walk).join(""));
+  // tabel 3 kolom ke atas diberi label per sel agar di HP bisa tampil sebagai kartu
+  for (const table of doc.querySelectorAll("table")) {
+    const labels = table.querySelectorAll("thead th").map((th) => th.text.trim());
+    if (labels.length < 3) continue;
+    table.setAttribute("class", "kartu");
+    for (const row of table.querySelectorAll("tbody tr"))
+      row.querySelectorAll("td").forEach((td, i) => td.setAttribute("data-label", labels[i] ?? ""));
+  }
+  const out = doc.toString();
   // tabel dibungkus agar bisa digeser di layar HP
   return out.replace(/<table/g, '<div class="geser"><table').replace(/<\/table>/g, "</table></div>");
 }
