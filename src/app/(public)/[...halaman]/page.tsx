@@ -20,7 +20,7 @@ const TITLES: Record<string, string> = {
   "data-statistik/rentang-umur": "Data Usia", "data-statistik/agama": "Data Agama", "data-statistik/jenis-kelamin": "Data Jenis Kelamin",
   "data-statistik/warga-negara": "Data Warga Negara", "data-perkembangan": "Perkembangan Penduduk", "status-idm": "Status IDM",
   "status-sdgs": "Status SDGs", "indeks-desa": "Indeks Desa", "layanan-mandiri": "Layanan Mandiri", peta: "Peta",
-  arsip: "Generate Artikel", galeri: "Galeri", "jdih-kalteng": "JDIH Provinsi Kalimantan Tengah", "cari-penduduk": "Pencarian Penduduk",
+  arsip: "Generate Artikel", galeri: "Galeri", "jdih-banten": "JDIH Provinsi Banten", "cari-penduduk": "Pencarian Penduduk",
   "data-kelompok-rentan": "Kelompok Rentan", "data-laporan-bulanan": "Laporan Bulanan", "infografis-apbdes": "Infografis APBDes",
   kehadiran: "Rekam Kehadiran", "potensi-desa": "Potensi Desa", bantuan: "Program Bantuan", dpt: "Daftar Pemilih Tetap",
 };
