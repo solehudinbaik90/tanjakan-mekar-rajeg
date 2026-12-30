@@ -6,6 +6,8 @@ import { getArticles, href } from "@/lib/api/articles";
 import contoh from "@/lib/data/statistics-contoh.json";
 import officials from "@/lib/data/officials.json";
 import WaForm, { type Field } from "@/components/layanan/WaForm";
+import { sederhana } from "@/lib/sederhana";
+import s from "./Isi.module.css";
 import TerritoryView from "@/components/maps/TerritoryView";
 
 const html = pages as Record<string, string>;
@@ -19,7 +21,7 @@ const TITLES: Record<string, string> = {
   "status-sdgs": "Status SDGs", "indeks-desa": "Indeks Desa", "layanan-mandiri": "Layanan Mandiri", peta: "Peta",
   arsip: "Generate Artikel", galeri: "Galeri", "jdih-kalteng": "JDIH Provinsi Kalimantan Tengah", "cari-penduduk": "Pencarian Penduduk",
   "data-kelompok-rentan": "Kelompok Rentan", "data-laporan-bulanan": "Laporan Bulanan", "infografis-apbdes": "Infografis APBDes",
-  kehadiran: "Rekam Kehadiran",
+  kehadiran: "Rekam Kehadiran", "potensi-desa": "Potensi Desa", bantuan: "Program Bantuan", dpt: "Daftar Pemilih Tetap",
 };
 const FORMS: Record<string, Field[]> = {
   "layanan-mandiri": [
@@ -73,7 +75,7 @@ export default async function Page({ params }: { params: Promise<{ halaman: stri
       ? <ul>{list.map((a) => <li key={a.slug} className="border-b py-2"><Link href={href(a)}>{a.tanggal}-{a.bulan}-{a.tahun} · {a.judul}</Link></li>)}</ul>
       : <div className="grid grid-cols-2 gap-2 md:grid-cols-4">{list.filter((a) => a.gambar).map((a) => <Link key={a.slug} href={href(a)}><img src={a.gambar!} alt={a.judul} loading="lazy" className="aspect-square w-full rounded-lg object-cover" /></Link>)}</div>;
   } else {
-    body = html[key] ? <div className="denava-page-render" dangerouslySetInnerHTML={{ __html: html[key] }} /> : <p>Isi halaman belum diisi.</p>;
+    body = html[key] ? <div className={s.isi} dangerouslySetInnerHTML={{ __html: sederhana(html[key]) }} /> : <p>Isi halaman belum diisi.</p>;
   }
 
   return <div className="mx-auto w-full max-w-[1200px] space-y-3 p-3"><h1 className="text-center text-[20px] font-bold">{TITLES[key]}</h1>{body}</div>;
