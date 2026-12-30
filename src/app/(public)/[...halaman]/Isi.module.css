@@ -1,4 +1,4 @@
-.isi { font-size:14px; line-height:1.7; overflow-wrap:anywhere; }
+.isi { font-size:14px; line-height:1.7; }
 .isi :is(h2,h3,h4) { margin:18px 0 8px; font-weight:700; color:inherit !important; }
 .isi h2 { font-size:18px; }
 .isi :is(h3,h4) { font-size:15px; }
@@ -11,3 +11,28 @@
 .isi :global(.geser) { overflow-x:auto; margin-bottom:12px; }
 .isi table { width:100%; border-collapse:collapse; }
 .isi :is(th,td) { padding:6px 8px; border:1px solid rgba(128,128,128,.4); text-align:left; vertical-align:top; color:inherit; }
+
+.wrap .judul { margin:4px 0 12px; font-size:22px; line-height:1.3; font-weight:700; text-align:center; color:inherit; }
+.isi :global(.geser) { border-radius:10px; }
+.isi th { background:rgba(128,128,128,.14); }
+.isi tbody tr:nth-child(even) { background:rgba(128,128,128,.07); }
+@media (max-width:640px) {
+  .isi table:global(.kartu), .isi table:global(.kartu) :is(tbody,tr,td) { display:block; width:100%; }
+  .isi table:global(.kartu) thead { display:none; }
+  .isi table:global(.kartu) tr { margin-bottom:10px; overflow:hidden; border:1px solid rgba(128,128,128,.35); border-radius:12px; }
+  .isi table:global(.kartu) td { display:flex; justify-content:space-between; gap:16px; padding:8px 12px; border:0; border-bottom:1px solid rgba(128,128,128,.18); text-align:right; }
+  .isi table:global(.kartu) td::before { content:attr(data-label); flex:0 0 36%; text-align:left; font-size:12px; opacity:.7; }
+  .isi table:global(.kartu) td:first-child { background:rgba(128,128,128,.14); font-weight:700; }
+}
+
+/* kartu statistik */
+.total { padding:14px; border-radius:14px; background:linear-gradient(90deg,#c5306f,#004080); color:#fff; text-align:center; }
+.total b { display:block; font-size:28px; }
+.grid { display:grid; gap:10px; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); }
+.stat { padding:12px; border:1px solid rgba(128,128,128,.35); border-radius:12px; }
+.baris { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+.baris b:last-child { font-size:18px; white-space:nowrap; }
+.batang { height:8px; margin:8px 0; overflow:hidden; border-radius:8px; background:rgba(128,128,128,.22); }
+.batang i { display:block; height:100%; border-radius:8px; background:linear-gradient(90deg,#c5306f,#004080); }
+.kecil { font-size:12px; opacity:.75; }
+.wrap { min-width:0; }
