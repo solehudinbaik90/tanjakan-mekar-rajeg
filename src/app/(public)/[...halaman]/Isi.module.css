@@ -1,0 +1,13 @@
+.isi { font-size:14px; line-height:1.7; overflow-wrap:anywhere; }
+.isi :is(h2,h3,h4) { margin:18px 0 8px; font-weight:700; color:inherit !important; }
+.isi h2 { font-size:18px; }
+.isi :is(h3,h4) { font-size:15px; }
+.isi p { margin:0 0 10px; color:inherit; }
+.isi ul { margin:0 0 10px; padding-left:20px; list-style:disc; }
+.isi ol { margin:0 0 10px; padding-left:20px; list-style:decimal; }
+.isi img { max-width:100%; height:auto; margin:8px auto; border-radius:8px; }
+.isi iframe { width:100%; min-height:420px; border:0; }
+.isi a { text-decoration:underline; }
+.isi :global(.geser) { overflow-x:auto; margin-bottom:12px; }
+.isi table { width:100%; border-collapse:collapse; }
+.isi :is(th,td) { padding:6px 8px; border:1px solid rgba(128,128,128,.4); text-align:left; vertical-align:top; color:inherit; }
