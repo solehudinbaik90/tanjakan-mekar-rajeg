@@ -82,13 +82,22 @@
   width: 100%;
   border-collapse: collapse;
   min-width: 480px;
+  font-size: inherit;
+  line-height: 1.5;
+  margin: 1em 0;
 }
 
 .isi :is(th, td) {
-  padding: 8px 12px;
+  padding: 10px 12px;
   border: 1px solid rgba(128, 128, 128, 0.4);
   text-align: left;
   vertical-align: top;
   color: inherit;
+  font-size: inherit;
   word-break: normal;
+}
+
+.isi th {
+  font-weight: 700;
+  background-color: rgba(128, 128, 128, 0.1);
 }
