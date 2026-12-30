@@ -1,103 +1,13 @@
-.isi {
-  font-size: clamp(0.875rem, 2.5vw, 1rem);
-  line-height: 1.75;
-  overflow-wrap: break-word;
-  word-wrap: break-word;
-  word-break: normal;
-  hyphens: none;
-  text-wrap: pretty;
-}
-
-.isi :is(h2, h3, h4) {
-  margin: 1.5em 0 0.6em;
-  font-weight: 700;
-  line-height: 1.35;
-  color: inherit !important;
-  text-wrap: balance;
-}
-
-.isi h2 {
-  font-size: clamp(1.125rem, 3.5vw, 1.375rem);
-}
-
-.isi :is(h3, h4) {
-  font-size: clamp(1rem, 3vw, 1.125rem);
-}
-
-.isi p {
-  margin: 0 0 1em;
-  color: inherit;
-}
-
-.isi :is(ul, ol) {
-  margin: 0 0 1em;
-  padding-left: 1.5em;
-}
-
-.isi ul {
-  list-style: disc;
-}
-
-.isi ol {
-  list-style: decimal;
-}
-
-.isi li {
-  margin-bottom: 0.4em;
-}
-
-.isi img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: 1em auto;
-  border-radius: 8px;
-}
-
-.isi iframe {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  height: auto;
-  border: 0;
-  margin: 1em 0;
-  border-radius: 8px;
-}
-
-.isi a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  overflow-wrap: break-word;
-}
-
-.isi :global(.geser) {
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  margin-bottom: 1em;
-  border-radius: 6px;
-}
-
-.isi table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 480px;
-  font-size: inherit;
-  line-height: 1.5;
-  margin: 1em 0;
-}
-
-.isi :is(th, td) {
-  padding: 10px 12px;
-  border: 1px solid rgba(128, 128, 128, 0.4);
-  text-align: left;
-  vertical-align: top;
-  color: inherit;
-  font-size: inherit;
-  word-break: normal;
-}
-
-.isi th {
-  font-weight: 700;
-  background-color: rgba(128, 128, 128, 0.1);
-}
+.isi { font-size:14px; line-height:1.7; overflow-wrap:anywhere; }
+.isi :is(h2,h3,h4) { margin:18px 0 8px; font-weight:700; color:inherit !important; }
+.isi h2 { font-size:18px; }
+.isi :is(h3,h4) { font-size:15px; }
+.isi p { margin:0 0 10px; color:inherit; }
+.isi ul { margin:0 0 10px; padding-left:20px; list-style:disc; }
+.isi ol { margin:0 0 10px; padding-left:20px; list-style:decimal; }
+.isi img { max-width:100%; height:auto; margin:8px auto; border-radius:8px; }
+.isi iframe { width:100%; min-height:420px; border:0; }
+.isi a { text-decoration:underline; }
+.isi :global(.geser) { overflow-x:auto; margin-bottom:12px; }
+.isi table { width:100%; border-collapse:collapse; }
+.isi :is(th,td) { padding:6px 8px; border:1px solid rgba(128,128,128,.4); text-align:left; vertical-align:top; color:inherit; }
