@@ -8,6 +8,7 @@ import officials from "@/lib/data/officials.json";
 import WaForm, { type Field } from "@/components/layanan/WaForm";
 import { sederhana } from "@/lib/sederhana";
 import s from "./Isi.module.css";
+import Statistik from "@/components/layanan/Statistik";
 import TerritoryView from "@/components/maps/TerritoryView";
 
 const html = pages as Record<string, string>;
@@ -61,9 +62,7 @@ export default async function Page({ params }: { params: Promise<{ halaman: stri
     const rows = stats[name] ?? (contoh as Record<string, string[][]>)[name];
     body = <>
       {!stats[name] && <Note><b>DATA CONTOH</b>, bukan data resmi desa.</Note>}
-      <div className="overflow-x-auto"><table className="w-full text-[14px]"><tbody>{rows.map((r, i) => <tr key={i} className={`border-b ${i ? "" : "font-bold"}`}>
-        {r.map((v, j) => <td key={j} className="p-2">{v}{j === 2 && i > 0 && <span className="mt-1 block h-1.5 rounded bg-(--brand)" style={{ width: v }} />}</td>)}
-      </tr>)}</tbody></table></div>
+      <Statistik rows={rows} />
     </>;
   } else if (key === "visi-misi" && !html[key]) {
     body = <><Note><b>DRAF CONTOH</b>, belum disahkan pemerintah desa.</Note><div className="space-y-3" dangerouslySetInnerHTML={{ __html: VISI }} /></>;
@@ -78,5 +77,5 @@ export default async function Page({ params }: { params: Promise<{ halaman: stri
     body = html[key] ? <div className={s.isi} dangerouslySetInnerHTML={{ __html: sederhana(html[key]) }} /> : <p>Isi halaman belum diisi.</p>;
   }
 
-  return <div className="mx-auto w-full max-w-[1200px] space-y-3 p-3"><h1 className="text-center text-[20px] font-bold">{TITLES[key]}</h1>{body}</div>;
+  return <div className={`${s.wrap} mx-auto w-full max-w-[1200px] space-y-3 p-3`}><h1 className={s.judul}>{TITLES[key]}</h1>{body}</div>;
 }
